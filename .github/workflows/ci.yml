@@ -1,0 +1,20 @@
+name: Lint & Smoke Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Bash syntax
+        run: bash -n setup-screenshots.sh
+      - name: Verify --help and --dry-run
+        run: |
+          chmod +x setup-screenshots.sh
+          ./setup-screenshots.sh --help
+          ./setup-screenshots.sh --dry-run --move-existing --format png --no-shadow

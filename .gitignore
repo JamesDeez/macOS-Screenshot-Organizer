@@ -1,0 +1,14 @@
+# macOS metadata
+.DS_Store
+._*
+
+# Never commit actual screenshots!
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.heic
+*.tiff
+*.mov
+*.mp4
+Screenshots/
